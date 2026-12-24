@@ -26,7 +26,8 @@ class PortScanner:
             return f"Open ports on {self.hosts}: {', '.join(map(str, self.open_ports))}"
         else:
             return f"No open ports found on {self.hosts}"
-        
-scanner = PortScanner("8.8.8.8", [20, 80, 443])
-scanner.run()
-print(scanner.report())
+
+if __name__ == "__main__":
+    scanner = PortScanner("127.0.0.1", [20, 80, 443])
+    scanner.run()
+    print(scanner.report())
