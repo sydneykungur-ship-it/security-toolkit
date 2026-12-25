@@ -1,4 +1,5 @@
 import socket
+from concurrent.futures import ThreadPoolExecutor
 
 
 class PortScanner:
@@ -16,9 +17,9 @@ class PortScanner:
             return result == 0
         
     def run(self):
-        for port in self.ports:
-            if self._is_open(port):
-                self.open_ports.append(port)
+        with ThreadPoolExecutor(max_workers=100) as pool:
+            results = pool.map(self._is_open, self.ports)
+        self.open_ports = [p for p, is_open in zip(self.ports, results) if is_open]
         return self.open_ports
 
     def report(self):
@@ -28,6 +29,6 @@ class PortScanner:
             return f"No open ports found on {self.hosts}"
 
 if __name__ == "__main__":
-    scanner = PortScanner("127.0.0.1", [20, 80, 443])
+    scanner = PortScanner("104.21.14.184", [20, 80, 443])
     scanner.run()
     print(scanner.report())
