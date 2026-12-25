@@ -29,6 +29,6 @@ class PortScanner:
             return f"No open ports found on {self.hosts}"
 
 if __name__ == "__main__":
-    scanner = PortScanner("104.21.14.184", [20, 80, 443])
+    scanner = PortScanner("127.0.0.1", [20, 80, 443])
     scanner.run()
     print(scanner.report())
