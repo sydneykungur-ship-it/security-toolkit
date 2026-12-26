@@ -18,5 +18,10 @@ class TestPortScanner(unittest.TestCase):
         scanner = PortScanner("127.0.0.1", [self.port])
         self.assertEqual(scanner.run(), [self.port])
 
+    def test_ignores_closed_port(self):
+        self.server.close() 
+        scanner = PortScanner("127.0.0.1", [self.port])
+        self.assertEqual(scanner.run(), [])
+
 if __name__ == "__main__":
     unittest.main()
