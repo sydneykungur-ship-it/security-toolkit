@@ -19,5 +19,5 @@ class BannerGrabber:
                 return f"Error: {e}"
 
 if __name__ == "__main__":
-    grabber = BannerGrabber("127.0.0.1", 8000)
+    grabber = BannerGrabber("127.0.0.1", 2222)
     print(grabber.grab())

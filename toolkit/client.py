@@ -17,7 +17,7 @@ class TCPClient:
     def send(self, text):
         self.sock.sendall(text.encode())
 
-    def recevie(self, size=4096):
+    def receive(self, size=4096):
         return self.sock.recv(size).decode(errors="replace")
 
     def close(self):
@@ -42,6 +42,6 @@ class TCPClient:
 if __name__ == "__main__":
     with TCPClient("www.google.com", 80) as c:
         c.send("GET / HTTP/1.1\r\nHost: www.google.com\r\nConnection: close\r\n\r\n")
-        print(c.recevie()[:200])
+        print(c.receive()[:200])
 
         
